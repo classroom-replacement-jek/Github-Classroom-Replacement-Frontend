@@ -1,7 +1,6 @@
 <template>
     <transition name="fade-below">
-        <div v-if="mounted && false" class="bg-slate-800/60 shadow-xl w-full h-[67vh] rounded-2xl flex flex-col gap-6 overflow-y-scroll p-[2%] scrollbar-thumb-black/0">
-            <!--boolean here is if they are a teacher-->
+        <div v-if="mounted && isTeacher" class="bg-slate-800/60 shadow-xl w-full h-[67vh] rounded-2xl flex flex-col gap-6 overflow-y-scroll p-[2%] scrollbar-thumb-black/0">
             <assignments-student-submission v-for="i in 10"></assignments-student-submission>
         </div>
         <assignments-student-view v-else-if="mounted"></assignments-student-view>
@@ -9,6 +8,7 @@
 </template>
 
 <script setup lang="ts">
+defineProps<{ isTeacher: boolean }>()
 const mounted = ref<boolean>(false)
 onMounted((() => mounted.value = true))
 </script>
