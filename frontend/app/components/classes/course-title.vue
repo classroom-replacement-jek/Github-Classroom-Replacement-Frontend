@@ -54,6 +54,6 @@ const showAssignmentCreation = ref<boolean>(false)
 
 .fade-above-enter-active,
 .fade-above-leave-active {
-    transition: all 600ms ease-in-out
+    transition: all 200ms ease-in-out
 }
 </style>

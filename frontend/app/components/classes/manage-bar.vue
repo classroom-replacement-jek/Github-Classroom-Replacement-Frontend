@@ -4,7 +4,7 @@
             <div
                 class="relative flex h-[7vh]">
                 <button class="relative h-full! p-0 aspect-square rounded-full bg-[#22c9e3] shadow-sm hover:shadow-lg active:shadow-none transition-all duration-300 hover:bg-[#0cbecf] active:bg-[#07a5ad] ease-in-out inter font-bold text-white lg:text-4xl text-3xl flex justify-center items-center" @click="newClassModal = !newClassModal">
-                    <Add :size="36" :color="'white'" class="transition-all duration-300 ease-in-out" :class="newClassModal ? '-rotate-45' : ''"></Add>
+                    <Add :size="36" :color="'white'" class="transition-all duration-50 ease-in-out" :class="newClassModal ? '-rotate-45' : ''"></Add>
                 </button>
                 <transition name="new-modal">
                     <classes-new-modal :open="newClassModal"></classes-new-modal>
@@ -37,7 +37,7 @@ onMounted((() => mounted.value = true))
 
 .fade-above-enter-active,
 .fade-above-leave-active {
-    transition: all 600ms ease-in-out
+    transition: all 200ms ease-in-out
 }
 
 .new-modal-enter-from,
@@ -52,6 +52,6 @@ onMounted((() => mounted.value = true))
 
 .new-modal-enter-active,
 .new-modal-leave-active {
-    transition: 300ms
+    transition: 50ms
 }
 </style>

@@ -25,6 +25,6 @@ onMounted((() => mounted.value = true))
 
 .fade-below-enter-active,
 .fade-below-leave-active {
-    transition: all 600ms ease-in-out
+    transition: all 200ms ease-in-out
 }
 </style>

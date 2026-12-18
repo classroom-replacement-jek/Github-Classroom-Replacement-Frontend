@@ -6,7 +6,7 @@
                     <div class="h-[7vh] rounded-full bg-white aspect-square">
     
                     </div>
-                    <h3 class="inter font-extrabold text-3xl text-white max-w-[50vw] select-none hover:text-cyan-200 active:text-cyan-400 transition-colors ease-in-out duration-300"
+                    <h3 class="inter font-extrabold text-3xl text-white max-w-[50vw] select-none hover:text-cyan-200 active:text-cyan-400 transition-colors ease-in-out duration-100"
                     @click="changingDisplayName = !changingDisplayName">
                     username</h3>
                     <transition name="fade" appear mode="out-in">
@@ -58,7 +58,7 @@ function logOut() {
 
 .fade-above-enter-active,
 .fade-above-leave-active {
-    transition: all 600ms ease-in-out
+    transition: all 150ms ease-in-out
 }
 
 .fade-enter-from,
@@ -68,7 +68,7 @@ function logOut() {
 
 .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 400ms ease-in-out;
+    transition: opacity 150ms ease-in-out;
 }
 
 .fade-enter-to,

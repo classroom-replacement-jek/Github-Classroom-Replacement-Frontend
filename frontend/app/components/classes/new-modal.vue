@@ -53,7 +53,7 @@ const inputClassName = ref<string>()
 .fade-left-up-leave-active,
 .fade-left-down-enter-active,
 .fade-left-down-leave-active {
-    transition: all 600ms ease-in-out;
+    transition: all 200ms ease-in-out;
 }
 
 .fade-left-up-enter-to,

@@ -2,11 +2,11 @@
     <transition name="fade-above">
         <div v-if="mounted" class="h-[7vh] w-full mt-[15vh] flex justify-between items-center gap-6">
             <div class="flex h-full gap-4 items-center justify-start ">
-                <button class="relative h-full! p-0 aspect-square rounded-full bg-[#22c9e3] shadow-sm hover:shadow-lg active:shadow-none transition-all duration-300 hover:bg-[#0cbecf] active:bg-[#07a5ad] ease-in-out inter font-bold text-white lg:text-4xl text-3xl flex justify-center items-center" @click="goBack">
+                <button class="relative h-full! p-0 aspect-square rounded-full bg-[#22c9e3] shadow-sm hover:shadow-lg active:shadow-none transition-all duration-100 hover:bg-[#0cbecf] active:bg-[#07a5ad] ease-in-out inter font-bold text-white lg:text-4xl text-3xl flex justify-center items-center" @click="goBack">
                     <BackSquare :size="32" :color="'white'"/>
                 </button>
                 <div class="h-full relative">
-                    <button @click="viewingOptions = !viewingOptions" v-if="false" class="relative h-full! p-0 aspect-square rounded-full bg-[#22c9e3] shadow-sm hover:shadow-lg active:shadow-none transition-all duration-300 hover:bg-[#0cbecf] active:bg-[#07a5ad] ease-in-out inter font-bold text-white lg:text-4xl text-3xl flex justify-center items-center">
+                    <button @click="viewingOptions = !viewingOptions" v-if="false" class="relative h-full! p-0 aspect-square rounded-full bg-[#22c9e3] shadow-sm hover:shadow-lg active:shadow-none transition-all duration-100 hover:bg-[#0cbecf] active:bg-[#07a5ad] ease-in-out inter font-bold text-white lg:text-4xl text-3xl flex justify-center items-center">
                     <!-- this boolean is if the user is a student -->
                         <Menu :size="32" :color="'white'"/>
                     </button>
@@ -55,6 +55,6 @@ function goBack() {
 
 .fade-above-enter-active,
 .fade-above-leave-active {
-    transition: all 600ms ease-in-out
+    transition: all 200ms ease-in-out
 }
 </style>
