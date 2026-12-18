@@ -1,8 +1,8 @@
 <template>
     <transition name="fade-below">
-        <div v-if="mounted" class="bg-slate-800/60 shadow-xl w-full h-[67vh] rounded-2xl flex flex-row gap-6 overflow-x-scroll p-[2%] scrollbar-thumb-black/0">
-            <classes-course-card v-for="i in 10"></classes-course-card>
-        </div>
+        <section v-if="mounted" class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+            <classes-course-card v-for="i in 10" :key="i"></classes-course-card>
+        </section>
     </transition>
 </template>
 
@@ -15,7 +15,7 @@ onMounted((() => mounted.value = true))
 .fade-below-enter-from,
 .fade-below-leave-to {
     opacity: 0;
-    translate: 0 6%
+    translate: 0 0.5rem
 }
 
 .fade-below-enter-to,
@@ -25,6 +25,6 @@ onMounted((() => mounted.value = true))
 
 .fade-below-enter-active,
 .fade-below-leave-active {
-    transition: all 600ms ease-in-out
+    transition: all 200ms ease-in-out
 }
 </style>

@@ -27,7 +27,7 @@
 <script setup lang="ts">
 import { Trash3, User2, ArrowDoorOut } from 'reicon-vue';
 const emit = defineEmits(['view-students'])
-const isTeacher = ref<boolean>(false)
+defineProps<{ isTeacher: boolean }>()
 const deleteCount = ref<number>(0)
 
 let timeout = 0

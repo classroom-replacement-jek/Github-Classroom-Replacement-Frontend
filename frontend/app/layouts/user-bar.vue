@@ -1,33 +1,65 @@
 <template>
-    <div>
-        <transition name="fade-above">
-            <div v-if="mounted" class="fixed top-0 h-[7vh] bg-none flex m-[2vw] items-center justify-between w-[96vw]">
-                <div class="flex justify-start items-center gap-6 h-full w-[60%]">
-                    <div class="h-[7vh] rounded-full bg-white aspect-square">
-    
+    <div class="min-h-dvh">
+        <header class="border-b border-white/10 bg-[#262D35]/85 backdrop-blur-xl">
+            <div class="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+                <NuxtLink to="/classes" class="flex items-center gap-3 rounded-lg text-white no-underline">
+                    <span class="flex size-10 items-center justify-center rounded-xl bg-[#22c9e3] text-lg font-extrabold text-[#10252c] shadow-lg shadow-cyan-950/30">C</span>
+                    <span class="hidden text-lg font-extrabold tracking-tight sm:block">Classroom</span>
+                </NuxtLink>
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <button
+                        type="button"
+                        class="hidden rounded-lg border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-xs font-bold uppercase tracking-wider text-cyan-100 transition-colors hover:bg-cyan-300/20 sm:block"
+                        @click="toggleRole"
+                    >
+                        {{ isTeacher ? 'Teacher' : 'Student' }}
+                    </button>
+                    <div class="relative flex min-w-0 items-center gap-3">
+                        <div class="flex size-10 shrink-0 items-center justify-center rounded-full border border-cyan-200/20 bg-slate-700 text-sm font-bold text-cyan-100">U</div>
+                        <button
+                            type="button"
+                            class="max-w-32 truncate rounded-md text-left text-sm font-semibold text-slate-100 transition-colors hover:text-cyan-200 sm:max-w-48"
+                            aria-label="Change display name"
+                            @click="changingDisplayName = !changingDisplayName"
+                        >username</button>
+                        <transition name="fade" appear mode="out-in">
+                            <div v-if="changingDisplayName" class="absolute right-0 top-[calc(100%+0.5rem)] z-10 flex w-[min(22rem,calc(100vw-2rem))] items-center gap-2 rounded-xl border border-white/10 bg-slate-800 p-3 shadow-2xl">
+                                <input
+                                    type="text"
+                                    class="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm font-medium text-white placeholder:text-slate-400 focus:border-cyan-300 focus:outline-none"
+                                    placeholder="Change display name"
+                                >
+                                <button
+                                    type="button"
+                                    aria-label="Cancel name change"
+                                    class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/20"
+                                    @click="changingDisplayName = false"
+                                >
+                                    <X :size="18" />
+                                </button>
+                                <button
+                                    type="button"
+                                    aria-label="Save display name"
+                                    class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#22c9e3] text-white transition-colors hover:bg-[#0cbecf]"
+                                    @click="changingDisplayName = false"
+                                >
+                                    <Check :size="18" />
+                                </button>
+                            </div>
+                        </transition>
                     </div>
-                    <h3 class="inter font-extrabold text-3xl text-white max-w-[50vw] select-none hover:text-cyan-200 active:text-cyan-400 transition-colors ease-in-out duration-300"
-                    @click="changingDisplayName = !changingDisplayName">
-                    username</h3>
-                    <transition name="fade" appear mode="out-in">
-                        <div  v-if="changingDisplayName" class="h-fit w-fit flex items-center gap-2">
-                            <input type="text"
-                            class="bg-black/50 focus:bg-black transition-colors ease-in-out duration-150 w-full h-[80%] rounded-lg focus:outline-none placeholder-cyan-300/60 text-white inter font-bold text-lg px-2 py-2" placeholder="Change Display Name"
-                            >
-                            <button class="relative p-2 aspect-square rounded-full bg-[#22c9e3] shadow-sm hover:shadow-lg active:shadow-none transition-all duration-300 hover:bg-[#0cbecf] active:bg-[#07a5ad] ease-in-out inter font-bold text-white flex justify-center items-center" @click="changingDisplayName = false">
-                                <X :size="24" weight="Filled" :color="'white'"/>
-                            </button>
-                            <button class="relative p-2 aspect-square rounded-full bg-[#22c9e3] shadow-sm hover:shadow-lg active:shadow-none transition-all duration-300 hover:bg-[#0cbecf] active:bg-[#07a5ad] ease-in-out inter font-bold text-white flex justify-center items-center" @click="">
-                                <Check :size="24" weight="Filled" :color="'white'"/>
-                            </button>
-                        </div>
-                    </transition>
+                    <span class="hidden h-8 w-px bg-white/10 sm:block"></span>
+                    <button
+                        type="button"
+                        class="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-cyan-300/40 hover:bg-white/5 hover:text-white sm:px-4"
+                        @click="logOut"
+                    >
+                        <ArrowDoorOut :color="'currentColor'" :size="18" />
+                        <span class="hidden sm:inline">Log out</span>
+                    </button>
                 </div>
-            <button @click="logOut" class="rounded-full bg-[#22c9e3] shadow-lg hover:shadow-xl active:shadow-none transition-all duration-300 hover:bg-[#0cbecf] active:bg-[#07a5ad] hover:-translate-y-0.5 active:translate-y-1 ease-in-out inter font-bold text-white lg:text-2xl text-xl items-center max-h-full px-12 py-6 justify-around flex gap-4">
-                <ArrowDoorOut :color="'white'" :size="24" />
-                Log Out</button>
             </div>
-        </transition>
+        </header>
         <slot></slot>
     </div>
 </template>
@@ -37,7 +69,18 @@ import { ArrowDoorOut, X, Check } from 'reicon-vue';
 
 const mounted = ref<boolean>(false)
 const changingDisplayName = ref<boolean>(false)
+const { isTeacher } = useUserRole()
 onMounted((() => mounted.value = true))
+
+function toggleRole() {
+    return navigateTo({
+        path: useRoute().path,
+        query: {
+            ...useRoute().query,
+            role: isTeacher.value ? 'student' : 'teacher',
+        },
+    })
+}
 
 function logOut() {
     return navigateTo('/')
@@ -48,7 +91,7 @@ function logOut() {
 .fade-above-enter-from,
 .fade-above-leave-to {
     opacity: 0;
-    translate: 0 -60%
+    translate: 0 -0.5rem
 }
 
 .fade-above-enter-to,
@@ -58,7 +101,7 @@ function logOut() {
 
 .fade-above-enter-active,
 .fade-above-leave-active {
-    transition: all 600ms ease-in-out
+    transition: all 150ms ease-in-out
 }
 
 .fade-enter-from,
@@ -68,7 +111,7 @@ function logOut() {
 
 .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 400ms ease-in-out;
+    transition: opacity 150ms ease-in-out;
 }
 
 .fade-enter-to,
