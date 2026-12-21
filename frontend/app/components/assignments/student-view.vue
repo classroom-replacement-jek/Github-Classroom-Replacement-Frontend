@@ -11,11 +11,11 @@
                 Accept this assignment
             </button>
             <template v-else>
-                <button type="button" @click="" class="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#22c9e3] px-5 py-3 text-sm font-bold text-[#10252c] transition-colors hover:bg-[#0cbecf] sm:w-auto">
+                <button type="button" @click="" class="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#22c9e3] px-5 py-3 text-sm font-bold text-[#10252c] transition-colors hover:bg-[#0cbecf] active:bg-cyan-500 sm:w-auto">
                     <img class="size-5" src="/github-logo.svg" alt="">
                     Open your repository
                 </button>
-                <button v-if="true" type="button" @click="" class="flex min-h-11 w-full items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-5 py-3 text-sm font-bold text-cyan-100 transition-colors hover:bg-cyan-300/20 sm:w-auto">
+                <button v-if="true" type="button" @click="" class="flex min-h-11 w-full items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-5 py-3 text-sm font-bold text-cyan-100 transition-colors hover:bg-cyan-300/20 active:bg-cyan-300/40 sm:w-auto">
                     <!--this boolean is if the assignment is marked as 'In Progress'-->
                     Submit
                 </button>

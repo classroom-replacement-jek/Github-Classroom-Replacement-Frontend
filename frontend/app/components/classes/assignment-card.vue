@@ -5,7 +5,7 @@
             <p class="mt-1 text-xs text-slate-400 sm:hidden">Due 00/00/0000</p>
         </div>
         <p class="hidden text-sm font-medium text-slate-300 sm:block">Due 00/00/0000</p>
-        <classes-assignment-status :status="'Submitted'" v-if="!isTeacher"></classes-assignment-status>
+        <classes-assignment-status :status="'Not Started'"></classes-assignment-status>
         <button type="button" aria-label="View assignment" @click="navigateTo('/classes/1/assignments/1')" class="col-span-2 flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#22c9e3] px-3 py-2 text-sm font-bold text-[#10252c] transition-colors hover:bg-[#0cbecf] sm:col-span-1">
             <EyeOpen :size="18"/>
             View
