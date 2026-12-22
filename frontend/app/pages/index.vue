@@ -12,24 +12,18 @@
                             Github Classroom
                             <span class="block text-[#B5FFF9]">2.</span>
                         </h1>
-                        <div class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                        <div class="mt-9 grid gap-3 sm:grid-cols-2">
                             <transition name="fade-left-a">
-                                <button v-if="mounted" type="button" @click="logInAs('student')" class="flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[#22c9e3] px-6 py-3 text-base font-bold text-[#10252c] shadow-lg shadow-cyan-950/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0cbecf] active:translate-y-0">
+                                <NuxtLink v-if="mounted" to="/auth?mode=login&role=student" class="flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[#22c9e3] px-6 py-3 text-base font-bold text-[#10252c] no-underline shadow-lg shadow-cyan-950/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0cbecf] active:translate-y-0">
                                     <UserCheck2 :size="22" />
                                     Log in as student
-                                </button>
+                                </NuxtLink>
                             </transition>
                             <transition name="fade-left-b">
-                                <button v-if="mounted" type="button" @click="logInAs('teacher')" class="flex min-h-13 items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-200/50 hover:bg-white/10 active:translate-y-0">
+                                <NuxtLink v-if="mounted" to="/auth?mode=login&role=teacher" class="flex min-h-13 items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-base font-bold text-white no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-200/50 hover:bg-white/10 active:translate-y-0">
                                     <UserCheck2 :size="22" />
                                     Log in as teacher
-                                </button>
-                            </transition>
-                            <transition name="fade-left-b">
-                                <button v-if="mounted" type="button" @click="signUpAsStudent" class="flex min-h-13 items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-200/50 hover:bg-white/10 active:translate-y-0">
-                                    <UserAdd2 :size="22" />
-                                    Sign up as student
-                                </button>
+                                </NuxtLink>
                             </transition>
                         </div>
                     </div>
@@ -62,16 +56,9 @@
 </template>
 
 <script setup lang="ts">
-import { UserAdd2, UserCheck2 } from 'reicon-vue';
+import { UserCheck2 } from 'reicon-vue';
 const mounted = ref<boolean>(false)
 onMounted((() => mounted.value = true))
-function logInAs(role: 'student' | 'teacher') {
-    return navigateTo({ path: '/classes', query: { role } })
-}
-
-function signUpAsStudent() {
-    return logInAs('student')
-}
 </script>
 
 <style scoped>
