@@ -5,8 +5,9 @@
 </template>
 
 <script setup lang="ts">
+const route = useRoute()
 const layoutName = computed(() => {
-  if(useRoute().path === '/') return 'default'
-  else return 'user-bar'
+  if (route.path === '/' || route.path === '/auth') return 'default'
+  return 'user-bar'
 })
 </script>
